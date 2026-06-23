@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Simple vault</p>
+                <h1>Password Manager</h1>
+                <p class="subtitle">Store website logins, edit them later, search quickly, and keep the whole UI in sync with localStorage.</p>
+            </div>
+            <button id="themeToggle" class="ghost-button" type="button" aria-label="Toggle dark mode">Dark mode</button>
+        </header>
+
+        <main class="grid-layout">
+            <section class="card form-card">
+                <h2>Save credentials</h2>
+                <form id="passwordForm" class="password-form" autocomplete="off">
+                    <label>
+                        <span>Website</span>
+                        <input id="websiteInput" name="website" type="text" placeholder="example.com" required>
+                    </label>
+                    <label>
+                        <span>Username</span>
+                        <input id="usernameInput" name="username" type="text" placeholder="jane.doe" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <div class="password-field">
+                            <input id="passwordInput" name="password" type="text" placeholder="Enter or generate a password" required>
+                            <button id="generateButton" class="secondary-button" type="button">Generate</button>
+                        </div>
+                    </label>
+                    <div class="actions-row">
+                        <button class="primary-button" type="submit" id="saveButton">Save Password</button>
+                        <button class="secondary-button" type="button" id="clearButton">Clear</button>
+                    </div>
+                </form>
+
+                <div class="generator-panel">
+                    <div class="generator-head">
+                        <h3>Password generator</h3>
+                        <div class="generator-options">
+                            <label><input id="includeNumbers" type="checkbox" checked> Numbers</label>
+                            <label><input id="includeSymbols" type="checkbox" checked> Symbols</label>
+                        </div>
+                    </div>
+                    <div class="generator-controls">
+                        <label>
+                            <span>Length</span>
+                            <input id="passwordLength" type="range" min="8" max="24" value="14">
+                        </label>
+                        <output id="lengthOutput">14</output>
+                    </div>
+                    <p id="generatedPassword" class="generated-password">Generated password will appear here.</p>
+                </div>
+            </section>
+
+            <section class="card table-card">
+                <div class="table-toolbar">
+                    <div>
+                        <h2>Saved passwords</h2>
+                        <p class="table-meta">Manage, copy, edit, and delete entries.</p>
+                    </div>
+                    <label class="search-field">
+                        <span class="sr-only">Search passwords</span>
+                        <input id="searchInput" type="search" placeholder="Search by website or username">
+                    </label>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Website</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="passwordTableBody"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyState" class="empty-state">No saved passwords yet. Add your first entry above.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="css/js/script.js"></script>
+</body>
+</html>
